@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Potential Analysis</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">&#9728; SolarCheck</span>
+      <nav>
+        <a href="index.html" class="nav-link active">Solar Analysis</a>
+        <a href="land.html"  class="nav-link">Land Suitability</a>
+        <a href="#"           class="nav-link">Get an Offer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ── Hero / intro ──────────────────────────────────────── -->
+    <section class="hero">
+      <h1>How much solar energy can your roof produce?</h1>
+      <p>Enter your address and roof size to get an instant estimate of energy production, savings, and CO&#8322; impact.</p>
+    </section>
+
+    <!-- ── Input form ────────────────────────────────────────── -->
+    <section class="card form-card">
+      <form id="solar-form">
+        <div class="field">
+          <label for="address">Address / Location</label>
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="e.g. Musterstraße 1, 10115 Berlin"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="roof-area">
+            Roof area in m²
+            <span class="hint">(optional — defaults to 80&nbsp;m²)</span>
+          </label>
+          <input
+            type="number"
+            id="roof-area"
+            name="roof_area_m2"
+            placeholder="80"
+            min="1"
+            step="1"
+          />
+        </div>
+
+        <button type="submit" id="analyze-btn">
+          Analyze Solar Potential
+        </button>
+      </form>
+    </section>
+
+    <!-- ── Results (hidden until API responds) ───────────────── -->
+    <section id="results" class="card results-card hidden">
+      <h2>Your Solar Estimate</h2>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="result-value" id="r-energy">—</span>
+          <span class="result-label">kWh / year</span>
+        </div>
+        <div class="result-item">
+          <span class="result-value" id="r-savings">—</span>
+          <span class="result-label">€ savings / year</span>
+        </div>
+        <div class="result-item">
+          <span class="result-value" id="r-co2">—</span>
+          <span class="result-label">tons CO&#8322; saved / year</span>
+        </div>
+        <div class="result-item">
+          <span class="result-value" id="r-panels">—</span>
+          <span class="result-label">panels</span>
+        </div>
+      </div>
+
+      <div class="suitability-row">
+        <span class="suitability-label">Suitability</span>
+        <span class="suitability-badge" id="r-suitability">—</span>
+      </div>
+
+      <p class="result-detail" id="r-detail"></p>
+
+      <!-- ── CTA button (visible after solar results load) ──── -->
+      <div class="cta-wrapper" id="cta-wrapper">
+        <hr class="divider" />
+        <p class="cta-text">Interested? Get personalised quotes from vetted solar installers — free and non-binding.</p>
+        <button type="button" class="cta-btn" id="cta-btn">
+          Get Free Solar Quotes
+        </button>
+      </div>
+
+      <!-- ── Lead form (revealed when CTA is clicked) ────────── -->
+      <div id="lead-section" class="hidden">
+        <hr class="divider" />
+        <h3 class="lead-heading">Request Your Free Quotes</h3>
+        <form id="lead-form">
+          <div class="field">
+            <label for="lead-name">Name</label>
+            <input type="text" id="lead-name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="lead-email">Email</label>
+            <input type="email" id="lead-email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="lead-phone">
+              Phone
+              <span class="hint">(optional)</span>
+            </label>
+            <input type="tel" id="lead-phone" placeholder="+49 123 456 789" />
+          </div>
+          <button type="submit" class="cta-btn" id="lead-submit-btn">
+            Send My Request
+          </button>
+        </form>
+      </div>
+
+      <!-- ── Success message (replaces form after submit) ───── -->
+      <div id="lead-success" class="lead-success hidden">
+        <div class="success-icon">&#10003;</div>
+        <h3>Request Sent!</h3>
+        <p id="lead-success-msg"></p>
+      </div>
+    </section>
+
+    <!-- ── Error banner ──────────────────────────────────────── -->
+    <div id="error" class="error-banner hidden"></div>
+
+  </main>
+
+  <footer class="footer">
+    <p>SolarCheck MVP &middot; Data is illustrative &middot; Not financial advice</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

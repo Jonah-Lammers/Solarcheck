@@ -1,0 +1,1132 @@
+/* ================================================================
+   SolarCheck — MVP Styles
+   Design system aligned with solarcheck_werbung.html.
+   ================================================================ */
+
+/* ── Reset & base ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ── Palette (sourced from solarcheck_werbung.html) ────────── */
+  --teal:      #16a085;
+  --teal-deep: #0f7a64;
+  --teal-soft: #e6f4f0;
+  --bg:        #ffffff;
+  --bg-soft:   #fafaf7;
+  --ink:       #0a1f1a;
+  --ink-soft:  #4a5a55;
+  --line:      #e3e7e4;
+
+  /* Score colours — teal / amber / orange-red */
+  --suitable:   #16a085;
+  --moderate:   #f5c04a;
+  --unsuitable: #d97757;
+
+  /* ── Aliases kept for compatibility with existing rules ─────── */
+  --color-bg:           var(--bg-soft);
+  --color-surface:      var(--bg);
+  --color-text:         var(--ink);
+  --color-muted:        var(--ink-soft);
+  --color-accent:       var(--teal);
+  --color-accent-hover: var(--teal-deep);
+  --color-high:         var(--suitable);
+  --color-medium:       var(--moderate);
+  --color-low:          var(--unsuitable);
+
+  --radius:    12px;
+  --shadow:    0 1px 3px rgba(10, 31, 26, 0.06), 0 1px 2px rgba(10, 31, 26, 0.04);
+  --shadow-lg: 0 8px 24px rgba(10, 31, 26, 0.10);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: "Inter Tight", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo: dark ink text + teal sun icon */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.logo-icon {
+  color: var(--teal);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--teal);
+}
+
+/* "Get an Offer" pill button in the nav */
+.nav-cta-link {
+  background: var(--teal);
+  color: #fff !important;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav-cta-link:hover { background: var(--teal-deep); }
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  flex: 1;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  color: var(--color-muted);
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* ── Card ───────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+/* ── Form ───────────────────────────────────────────────────── */
+.form-card {
+  margin-bottom: 1.5rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-row .field {
+  margin-bottom: 0;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.12);
+}
+
+.btn-primary,
+button#analyze-btn {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--teal);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(22, 160, 133, 0.2);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary:hover,
+button#analyze-btn:hover {
+  background: var(--teal-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.28);
+}
+
+.btn-primary:active,
+button#analyze-btn:active {
+  transform: none;
+  box-shadow: 0 1px 2px rgba(22, 160, 133, 0.2);
+}
+
+.btn-primary:disabled,
+button#analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Results ────────────────────────────────────────────────── */
+.resolved-location {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.results-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.result-item {
+  text-align: center;
+  padding: 1rem 0.5rem;
+  background: var(--color-bg);
+  border-radius: 8px;
+}
+
+.result-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.2rem;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Suitability badge */
+.suitability-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.suitability-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.suitability-badge {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Badge colours aligned with landing-page palette */
+.suitability-badge.high      { background: var(--teal-soft);  color: var(--teal-deep); }
+.suitability-badge.medium    { background: #fef3c0;            color: #92400e; }
+.suitability-badge.low       { background: #ffede6;            color: #9a3412; }
+.suitability-badge.exclusion { background: var(--line);        color: var(--ink-soft); }
+
+.result-detail {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* ── CTA + Lead form ────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+
+.cta-wrapper {
+  text-align: center;
+}
+
+.cta-text {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 1rem;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--teal);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(22, 160, 133, 0.2);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.cta-btn:hover {
+  background: var(--teal-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.28);
+}
+
+.cta-btn:active { transform: none; box-shadow: none; }
+
+.cta-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.lead-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Success state ──────────────────────────────────────────── */
+.lead-success {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.success-icon {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 1.4rem;
+  color: #fff;
+  background: var(--color-high);
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+}
+
+.lead-success h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.lead-success p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+/* ── Factor breakdown (land page) ───────────────────────────── */
+.factors-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 1.5rem 0 1rem;
+}
+
+.factors-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.factor-row {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.factor-row:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(22, 160, 133, 0.08);
+}
+
+.factor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.factor-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Score bar */
+.factor-bar-track {
+  height: 5px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.factor-bar {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Bars use the landing-page score palette */
+.factor-bar--high   { background: var(--teal); }
+.factor-bar--medium { background: var(--moderate); }
+.factor-bar--low    { background: var(--unsuitable); }
+
+.factor-comment {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+/* ── Map + Top Parcels layout ───────────────────────────────── */
+.map-section {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  align-items: flex-start;
+}
+
+.result-map {
+  flex: 1;
+  min-width: 0;        /* prevent flex overflow */
+  border-radius: var(--radius);
+  height: 420px;
+  z-index: 1;          /* below sticky header (z-index: 10) */
+  overflow: hidden;    /* clip tiles to rounded corners */
+}
+
+/* ── Top parcels side panel ─────────────────────────────────── */
+.top-parcels-panel {
+  width: 185px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.75rem;
+}
+
+.top-parcels-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+
+.parcel-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.parcel-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--color-surface);
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.parcel-item:hover,
+.parcel-item.hover {
+  border-color: var(--color-accent);
+}
+
+.parcel-item.active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.15);
+}
+
+.parcel-rank {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  min-width: 20px;
+}
+
+.parcel-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.parcel-score {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.parcel-area {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+/* Narrow screens: stack map above panel, list becomes a row */
+@media (max-width: 600px) {
+  .map-section { flex-direction: column; }
+  .top-parcels-panel { width: 100%; }
+  .parcel-items {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+  }
+}
+
+/* Legend control */
+.map-legend {
+  background: var(--color-surface);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.map-legend strong {
+  font-size: 0.8rem;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* ── Error banner ───────────────────────────────────────────── */
+.error-banner {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: #ffede6;
+  color: #9a3412;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ── Footer (index.html) ────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+/* ── Utility ────────────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Responsive (index.html) ────────────────────────────────── */
+@media (max-width: 520px) {
+  .header-inner { flex-direction: column; gap: 0.5rem; }
+  .nav-link { margin-left: 0.75rem; }
+  .hero h1 { font-size: 1.3rem; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ================================================================
+   Two-column app layout  (land.html — <body class="layout-app">)
+   All rules scoped so index.html is unaffected.
+   ================================================================ */
+
+/* ── Shell ──────────────────────────────────────────────────── */
+.layout-app {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-app .header {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+/* Full-width header for app — override the index.html 760px cap */
+.layout-app .header-inner {
+  max-width: none;
+  padding: 0.85rem 1.75rem;
+}
+
+.app-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Map pane (left) ────────────────────────────────────────── */
+.map-pane {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  /* warm page bg visible around the inset map */
+  background: var(--bg-soft);
+  padding: 1.25rem 0 1.25rem 1.25rem;
+}
+
+.map-pane #map {
+  /* fill the padded area — Leaflet measures this div's size */
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: auto;
+  height: auto;
+  /* visual treatment matching landing-page mock-map */
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 56px rgba(10, 31, 26, 0.10),
+    0 2px 8px  rgba(10, 31, 26, 0.05);
+  z-index: 1;
+}
+
+/* ── Sidebar (right) ────────────────────────────────────────── */
+.sidebar {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--bg);
+  /* floating panel — shadow instead of a hard border line */
+  border-left: none;
+  box-shadow: -8px 0 32px rgba(10, 31, 26, 0.09);
+}
+
+/* ── Sidebar blocks ─────────────────────────────────────────── */
+.sb-block {
+  padding: 1.75rem 1.75rem;
+}
+
+.sb-block--top {
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+.sb-block--location {
+  padding-bottom: 0.75rem;
+}
+
+.sb-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+/* Mono eyebrow — ink-soft, not teal (reduce teal overuse) */
+.sb-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+/* Resolved location text */
+.layout-app .resolved-location {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-coord-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+/* Mono section labels — matches landing-page result-label */
+.sb-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 1.1rem;
+}
+
+/* ── Metric stats — 2×2 grid, left-aligned with teal accent bar */
+.result-grid--4 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.result-grid--4 .result-item {
+  /* stat format: left border, no box */
+  padding: 0.6rem 0 0.6rem 1.1rem;
+  border-radius: 0;
+  border: none;
+  border-left: 2px solid var(--teal);
+  background: transparent;
+  text-align: left;
+}
+
+.result-grid--4 .result-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.result-grid--4 .result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+/* ── Score strip ────────────────────────────────────────────── */
+.score-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.score-strip__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+/* Big teal score number — matches landing-page result-score .num */
+.score-strip__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* ── Top parcels inside sidebar ─────────────────────────────── */
+.sidebar .top-parcels-panel {
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.sidebar .parcel-item {
+  padding: 0.85rem 1rem;
+  background: var(--color-bg);
+  box-shadow: none;
+  /* left accent stripe: transparent by default, filled for rank 1 */
+  border-left-width: 2.5px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+/* Rank 1 — left accent stripe + faint teal tint */
+.sidebar .parcel-item--top {
+  border-left-color: var(--color-accent);
+  background: rgba(22, 160, 133, 0.05);
+}
+
+.sidebar .parcel-item:hover,
+.sidebar .parcel-item.hover {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.sidebar .parcel-item.active {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.12);
+}
+
+/* Rank number — plain digit, muted, fixed width */
+.sidebar .parcel-rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  min-width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Score — bold, colour-coded, primary line */
+.sidebar .parcel-score {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Area — secondary line, clearly subordinate */
+.sidebar .parcel-area {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  line-height: 1.2;
+}
+
+/* Star badge — rank-1 only, accent colour, right-aligned */
+.parcel-top-star {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  color: var(--color-accent);
+  opacity: 0.75;
+  line-height: 1;
+}
+
+/* Scoped form spacing — more generous than index.html default */
+.sidebar .field {
+  margin-bottom: 1.5rem;
+}
+
+/* Parcel list gap inside sidebar */
+.sidebar .parcel-items {
+  gap: 0.55rem;
+}
+
+/* ── Error banner inside sidebar ────────────────────────────── */
+.sidebar .error-banner {
+  margin: 0 1.75rem 0;
+  border-radius: 8px;
+}
+
+/* ── CTA card — matches landing-page tone ───────────────────── */
+.cta-card {
+  background: var(--teal-soft);
+  border: none;
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.cta-headline {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.cta-sub {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* Matches landing-page .btn-primary exactly */
+.cta-primary-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--teal);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(22, 160, 133, 0.2);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.cta-primary-btn:hover {
+  background: var(--teal-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.28);
+}
+
+.cta-primary-btn:active { transform: none; box-shadow: none; }
+
+/* ── Modal extras ───────────────────────────────────────────── */
+.modal-location-info {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal-form-error {
+  font-size: 0.83rem;
+  color: #9a3412;
+  background: #ffede6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Lead capture modal ─────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 26, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: modal-fade 0.15s ease;
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+  animation: none;
+}
+
+/* Modal card — matches landing-page feature card style */
+.modal-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 48px rgba(10, 31, 26, 0.14), 0 1px 4px rgba(10, 31, 26, 0.06);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.modal-close:hover {
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+  padding-right: 1.5rem;
+}
+
+.modal-sub {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.4rem;
+  line-height: 1.55;
+}
+
+/* Textarea — identical look to .field input */
+.modal-card textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  min-height: 72px;
+  background: var(--bg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-card textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.12);
+}
+
+/* Success state */
+.modal-success {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+
+.modal-success-icon {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 1.4rem;
+  color: #fff;
+  background: var(--color-high);
+  border-radius: 50%;
+  margin: 0 auto 0.85rem;
+}
+
+.modal-success-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.modal-success-sub {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* ── Sidebar footer — mono style matches landing-page footer ─── */
+.sb-footer {
+  margin-top: auto;
+  padding: 1rem 1.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+/* ── Responsive: stack on mobile ────────────────────────────── */
+@media (max-width: 768px) {
+  .layout-app { height: auto; overflow: visible; }
+  .app-layout  { flex-direction: column; overflow: visible; min-height: 0; }
+
+  .map-pane {
+    height: 55vw;
+    min-height: 240px;
+    max-height: 360px;
+    position: relative;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    overflow-y: visible;
+  }
+
+  .result-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}

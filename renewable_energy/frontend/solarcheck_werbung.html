@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarCheck — Welche Fläche zahlt sich aus?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #16a085;
+    --teal-deep: #0f7a64;
+    --teal-soft: #e6f4f0;
+    --bg: #ffffff;
+    --bg-soft: #fafaf7;
+    --ink: #0a1f1a;
+    --ink-soft: #4a5a55;
+    --line: #e3e7e4;
+    --land: #e8efe2;
+    --water: #d6e6ea;
+    --road: #e8a48a;
+    --suitable: #16a085;
+    --moderate: #f5c04a;
+    --unsuitable: #d97757;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Top nav matching site */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-icon {
+    color: var(--teal);
+    font-size: 1.3rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--teal-deep); }
+
+  /* HERO */
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hero-text {
+    animation: fadeUp 0.9s 0.1s both ease-out;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--teal-soft);
+    color: var(--teal-deep);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  h1 .highlight {
+    color: var(--teal);
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 .highlight::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.05em;
+    height: 0.15em;
+    background: var(--teal-soft);
+    z-index: -1;
+  }
+
+  .hero-lede {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    max-width: 520px;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .hero-trust {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    margin-bottom: 2rem;
+  }
+
+  /* Hero CTA — visually dominant, scoped so it doesn't affect bottom-section btn */
+  .hero-cta-row .btn-primary {
+    padding: 1.1rem 2.1rem;
+    font-size: 1.05rem;
+    box-shadow: 0 2px 8px rgba(22, 160, 133, 0.28);
+  }
+
+  .hero-cta-row .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(22, 160, 133, 0.38);
+  }
+
+  .how-it-works-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-top: 0.75rem;
+    transition: color 0.2s;
+  }
+
+  .how-it-works-link:hover { color: var(--teal); }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 0.95rem 1.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 1px 2px rgba(22, 160, 133, 0.2);
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(22, 160, 133, 0.25);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--ink);
+    padding: 0.95rem 1.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .trust-row {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .check {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* MOCK MAP */
+  .mock-map {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(10, 31, 26, 0.12), 0 1px 4px rgba(10, 31, 26, 0.05);
+    border: 1px solid var(--line);
+    aspect-ratio: 4/3;
+    background: var(--land);
+    animation: fadeUp 1s 0.3s both ease-out;
+  }
+
+  .map-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Map UI overlay */
+  .map-zoom {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  .map-zoom button {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: white;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .map-zoom button:last-child { border-bottom: none; }
+
+  /* Result card overlay */
+  .result-card {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: white;
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    box-shadow: 0 8px 24px rgba(10, 31, 26, 0.12);
+    width: 240px;
+    animation: slideIn 0.8s 1s both ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 0.6rem;
+  }
+
+  .result-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .result-score .num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .result-score .out {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .result-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .result-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .result-bar .label { color: var(--ink-soft); white-space: nowrap; }
+
+  .result-bar .track {
+    flex: 1;
+    height: 5px;
+    background: var(--line);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .result-bar .fill {
+    position: absolute;
+    inset: 0;
+    background: var(--teal);
+    border-radius: 100px;
+    transform-origin: left;
+    animation: fillBar 1.4s 1.3s both cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .result-bar .fill.amber { background: var(--moderate); }
+
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+  }
+
+  .result-bar .val {
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  /* Marker pulse */
+  .marker {
+    transform-origin: center;
+    animation: markerPulse 2s ease-out infinite;
+  }
+
+  @keyframes markerPulse {
+    0% { opacity: 0.6; transform: scale(0.8); }
+    100% { opacity: 0; transform: scale(2.5); }
+  }
+
+  /* FEATURES SECTION */
+  .features {
+    background: var(--bg-soft);
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .features-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+    text-align: center;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--ink-soft);
+    margin-bottom: 3.5rem;
+    font-size: 1.05rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .feature {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    transition: all 0.3s;
+  }
+
+  .feature:hover {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(22, 160, 133, 0.08);
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+  }
+
+  .feature h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .feature p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* CTA SECTION */
+  .cta {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .cta-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .stat {
+    border-left: 2px solid var(--teal);
+    padding-left: 1.2rem;
+  }
+
+  .stat-num {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-num .unit {
+    font-size: 0.5em;
+    color: var(--teal);
+    font-weight: 500;
+    margin-left: 0.1em;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .cta h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .cta h2 .accent { color: var(--teal); }
+
+  .cta p {
+    color: var(--ink-soft);
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+  }
+
+  /* TRUST SECTION */
+  .trust {
+    padding: 4.5rem 3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .trust-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .trust-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    text-align: center;
+    margin-bottom: 0.65rem;
+  }
+
+  .trust-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .trust-point {
+    border-top: 2px solid var(--teal);
+    padding-top: 1.25rem;
+  }
+
+  .trust-point h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .trust-point p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .trust { padding: 3rem 1.5rem; }
+    .trust-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+    .nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; font-size: 0.85rem; }
+    .nav-links .hide-mobile { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
+    .features { padding: 3rem 1.5rem; }
+    .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .cta { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2.5rem; }
+    .cta-stats { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .footer { padding: 1.2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .result-card { width: 200px; right: 0.7rem; top: 0.7rem; padding: 0.9rem; }
+    .result-score .num { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="logo">
+    <span class="logo-icon">☀</span>
+    <span>SolarCheck</span>
+  </div>
+  <nav class="nav-links">
+    <a href="/" class="hide-mobile">Solar Analysis</a>
+    <a href="/analysis">Freiflächen-PV</a>
+    <a href="#" class="nav-cta">Get an Offer</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-text">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>Live Analysis · DACH Region</span>
+    </div>
+
+    <h1>
+      Find the best land<br>
+      for <span class="highlight">solar projects</span> — in seconds.
+    </h1>
+
+    <p class="hero-lede">
+      Analyse land suitability based on land use, protected areas, and terrain.
+      Enter any location and get an instant score — free, no sign-up required.
+    </p>
+
+    <div class="hero-cta-row">
+      <a href="/analysis" class="btn-primary">
+        Check your land now
+        <span>→</span>
+      </a>
+    </div>
+
+    <p class="hero-trust">Takes less than 10 seconds · No sign-up required</p>
+
+    <div class="trust-row">
+      <div class="trust-item"><span class="check">✓</span> No sign-up</div>
+      <div class="trust-item"><span class="check">✓</span> Real geo-data</div>
+      <div class="trust-item"><span class="check">✓</span> Seconds, not weeks</div>
+    </div>
+
+    <a href="#trust" class="how-it-works-link">Learn how it works ↓</a>
+  </div>
+
+  <!-- MOCK MAP -->
+  <div class="mock-map">
+    <svg class="map-svg" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(10,31,26,0.04)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <!-- Land base -->
+      <rect width="600" height="450" fill="#e8efe2"/>
+      <rect width="600" height="450" fill="url(#grid)"/>
+
+      <!-- Water bodies -->
+      <path d="M 0 0 Q 80 60 60 130 T 100 220 L 0 250 Z" fill="#d6e6ea"/>
+      <path d="M 470 0 Q 540 80 520 160 L 600 180 L 600 0 Z" fill="#d6e6ea"/>
+      <ellipse cx="320" cy="380" rx="60" ry="18" fill="#d6e6ea" opacity="0.7"/>
+
+      <!-- Forest patches -->
+      <path d="M 150 80 Q 200 60 240 90 Q 250 130 200 140 Q 160 130 150 80 Z" fill="#cfdcc2" opacity="0.7"/>
+      <path d="M 380 200 Q 430 190 450 230 Q 440 270 400 270 Q 370 250 380 200 Z" fill="#cfdcc2" opacity="0.7"/>
+      <path d="M 80 320 Q 130 310 150 340 Q 145 370 110 375 Q 75 365 80 320 Z" fill="#cfdcc2" opacity="0.7"/>
+
+      <!-- Roads -->
+      <path d="M 0 220 Q 150 200 280 230 T 600 210" stroke="#e8a48a" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M 280 0 Q 290 150 320 230 T 350 450" stroke="#e8a48a" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <path d="M 100 50 Q 200 100 280 230" stroke="#e8a48a" stroke-width="1" fill="none" opacity="0.5"/>
+      <path d="M 320 230 Q 450 280 600 320" stroke="#e8a48a" stroke-width="1" fill="none" opacity="0.5"/>
+
+      <!-- City labels -->
+      <g font-family="Inter Tight, sans-serif" font-size="9" fill="#4a5a55" opacity="0.7">
+        <text x="120" y="195">Köln</text>
+        <text x="270" y="215">Frankfurt</text>
+        <text x="430" y="195">Leipzig</text>
+        <text x="180" y="320">Stuttgart</text>
+        <text x="370" y="345">München</text>
+      </g>
+
+      <!-- City dots -->
+      <g fill="#4a5a55" opacity="0.5">
+        <circle cx="115" cy="200" r="2"/>
+        <circle cx="265" cy="220" r="2.5"/>
+        <circle cx="425" cy="200" r="2"/>
+        <circle cx="175" cy="325" r="2"/>
+        <circle cx="365" cy="350" r="2.5"/>
+      </g>
+
+      <!-- Analysis radius circle -->
+      <circle cx="300" cy="240" r="70" fill="#16a085" fill-opacity="0.08" stroke="#16a085" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+      <!-- Suitability heatmap dots inside radius -->
+      <g>
+        <circle cx="280" cy="220" r="8" fill="#16a085" opacity="0.7"/>
+        <circle cx="310" cy="215" r="10" fill="#16a085" opacity="0.8"/>
+        <circle cx="295" cy="245" r="9" fill="#16a085" opacity="0.75"/>
+        <circle cx="325" cy="250" r="7" fill="#f5c04a" opacity="0.7"/>
+        <circle cx="270" cy="260" r="6" fill="#f5c04a" opacity="0.6"/>
+        <circle cx="335" cy="225" r="6" fill="#16a085" opacity="0.65"/>
+        <circle cx="280" cy="280" r="5" fill="#d97757" opacity="0.55"/>
+      </g>
+
+      <!-- Center marker -->
+      <g>
+        <circle cx="300" cy="240" r="14" fill="#16a085" class="marker"/>
+        <circle cx="300" cy="240" r="9" fill="#16a085"/>
+        <circle cx="300" cy="240" r="9" fill="none" stroke="white" stroke-width="2"/>
+      </g>
+
+      <!-- Scale bar -->
+      <g transform="translate(20, 420)">
+        <line x1="0" y1="0" x2="60" y2="0" stroke="#0a1f1a" stroke-width="2"/>
+        <line x1="0" y1="-3" x2="0" y2="3" stroke="#0a1f1a" stroke-width="2"/>
+        <line x1="60" y1="-3" x2="60" y2="3" stroke="#0a1f1a" stroke-width="2"/>
+        <text x="30" y="-6" font-family="Inter Tight, sans-serif" font-size="9" fill="#4a5a55" text-anchor="middle">5 km</text>
+      </g>
+    </svg>
+
+    <!-- Zoom controls -->
+    <div class="map-zoom">
+      <button>+</button>
+      <button>−</button>
+    </div>
+
+    <!-- Result card -->
+    <div class="result-card">
+      <div class="result-label">PV-Eignung · 5 km Radius</div>
+      <div class="result-score">
+        <span class="num">87</span>
+        <span class="out">/ 100 Score</span>
+      </div>
+      <div class="result-bars">
+        <div class="result-bar">
+          <span class="label">Einstrahlung</span>
+          <div class="track"><div class="fill" style="width:92%"></div></div>
+          <span class="val">A</span>
+        </div>
+        <div class="result-bar">
+          <span class="label">Topografie</span>
+          <div class="track"><div class="fill" style="width:81%"></div></div>
+          <span class="val">A−</span>
+        </div>
+        <div class="result-bar">
+          <span class="label">Netzanschluss</span>
+          <div class="track"><div class="fill amber" style="width:65%"></div></div>
+          <span class="val">B</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust">
+  <div class="trust-inner">
+    <p class="trust-eyebrow">Built on real data</p>
+    <h2 class="trust-title">What the analysis is based on</h2>
+    <div class="trust-grid">
+
+      <div class="trust-point">
+        <h3>European land-use datasets</h3>
+        <p>Analysis is grounded in verified land-use and environmental data
+          covering the DACH region — not estimates or assumptions.</p>
+      </div>
+
+      <div class="trust-point">
+        <h3>Excludes protected areas and constraints</h3>
+        <p>Suitable land is identified by automatically filtering out nature
+          reserves, flood zones, and other regulatory constraints.</p>
+      </div>
+
+      <div class="trust-point">
+        <h3>Designed for early-stage evaluation</h3>
+        <p>Built to give project developers a fast, reliable first signal —
+          before committing time or budget to detailed site assessments.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <h2 class="section-title">Drei Schritte zur Entscheidung</h2>
+    <p class="section-sub">Vom Verdacht zur belastbaren Einschätzung — in unter zwei Minuten.</p>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="feature-icon">📍</div>
+        <h3>Standort eingeben</h3>
+        <p>Adresse, Ort oder Koordinaten reichen. Wir kombinieren Geo-Daten,
+          Topografie und Solarstrahlung für jede Parzelle.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Score berechnen</h3>
+        <p>Einstrahlung, Hangneigung, Schutzgebiete, Netzanschluss — alles in
+          einem klaren Score von 0 bis 100, sofort verständlich.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Angebot anfordern</h3>
+        <p>Wenn die Fläche passt, leiten wir dich an geprüfte Projektierer weiter.
+          Du entscheidest, ob du weitergehst.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="cta">
+  <div>
+    <h2>
+      Während andere noch Gutachten <span class="accent">bestellen</span> —
+      hast du schon den Score.
+    </h2>
+    <p>SolarCheck nutzt offene Geo-Daten und liefert eine erste, datenbasierte
+      Einschätzung deiner Fläche. Kostenlos. Ohne Anmeldung. Ohne Verkaufsgespräch.</p>
+    <a href="/analysis" class="btn-primary">
+      Jetzt Fläche prüfen
+      <span>→</span>
+    </a>
+  </div>
+
+  <div class="cta-stats">
+    <div class="stat">
+      <div class="stat-num">&lt; 30<span class="unit">Sek.</span></div>
+      <div class="stat-label">bis zum Eignungs-Score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50<span class="unit">km</span></div>
+      <div class="stat-label">maximaler Analyse-Radius</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0<span class="unit">€</span></div>
+      <div class="stat-label">Kosten pro Analyse</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span class="unit">%</span></div>
+      <div class="stat-label">DACH-Abdeckung</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>SolarCheck MVP · Data is illustrative · Not financial advice</div>
+  <div>Leaflet · © OpenStreetMap</div>
+</footer>
+
+</body>
+</html>

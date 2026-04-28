@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freiflächen-PV &mdash; SolarCheck</title>
+  <!-- Design-system fonts — matches solarcheck_werbung.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+</head>
+<body class="layout-app">
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo"><span class="logo-icon">&#9728;</span> SolarCheck</span>
+      <nav>
+        <a href="/" class="nav-link">Solar Analysis</a>
+        <a href="/analysis" class="nav-link active">Freiflächen-PV</a>
+        <a href="#"           class="nav-link nav-cta-link">Get an Offer</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Two-column shell ────────────────────────────────────── -->
+  <div class="app-layout">
+
+    <!-- Left: full-height map -->
+    <div class="map-pane">
+      <div id="map"></div>
+    </div>
+
+    <!-- Right: scrollable sidebar -->
+    <aside class="sidebar">
+
+      <!-- Search form -->
+      <div class="sb-block sb-block--top">
+        <p class="sb-eyebrow">Freiflächen-PV Suitability</p>
+        <form id="land-form">
+          <div class="field">
+            <label for="address">Location</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="e.g. Freiburg im Breisgau"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="radius">
+              Radius (km)
+              <span class="hint">optional &mdash; default 5, max 50</span>
+            </label>
+            <input
+              type="number"
+              id="radius"
+              placeholder="5"
+              min="1"
+              max="50"
+              step="1"
+            />
+          </div>
+          <button type="submit" id="analyze-btn">Analyse Fl&auml;che</button>
+        </form>
+      </div>
+
+      <!-- Error banner -->
+      <div id="error" class="error-banner hidden"></div>
+
+      <!-- Results (hidden until API responds) -->
+      <div id="results" class="hidden">
+
+        <div class="sb-divider"></div>
+
+        <!-- Resolved location + coordinate heading -->
+        <div class="sb-block sb-block--location">
+          <p id="r-location" class="resolved-location hidden"></p>
+          <p id="r-heading" class="sb-coord-line"></p>
+        </div>
+
+        <!-- Metric tiles -->
+        <div class="sb-block">
+          <div class="result-grid result-grid--4">
+            <div class="result-item">
+              <span class="result-value" id="r-area">—</span>
+              <span class="result-label">km&sup2;</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="r-area-ha">—</span>
+              <span class="result-label">ha</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="r-pct">—</span>
+              <span class="result-label">Usable</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="r-parcels">—</span>
+              <span class="result-label">Parcels</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score + Rating -->
+        <div class="sb-block">
+          <div class="score-strip">
+            <div class="score-strip__left">
+              <div class="score-strip__label">Overall Score</div>
+              <div class="score-strip__value" id="r-score">—</div>
+            </div>
+            <span class="suitability-badge" id="r-rating">—</span>
+          </div>
+        </div>
+
+        <!-- Top Parcels -->
+        <div class="sb-block">
+          <aside id="top-parcels-panel" class="hidden">
+            <h3 class="sb-section-label">Top Parcels</h3>
+            <ol class="parcel-items"></ol>
+          </aside>
+        </div>
+
+        <!-- Factor Breakdown -->
+        <div class="sb-block">
+          <h3 class="sb-section-label">Factor Breakdown</h3>
+          <ul id="factors-list" class="factors-list"></ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="sb-block">
+          <div class="cta-card">
+            <p class="cta-headline" id="cta-headline">Interested in developing this site?</p>
+            <p class="cta-sub">Get a professional feasibility assessment for this location.</p>
+            <button class="cta-primary-btn" id="cta-open-btn" type="button">
+              Request detailed project analysis
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /#results -->
+
+      <!-- Sidebar footer -->
+      <p class="sb-footer">SolarCheck MVP &middot; Data is illustrative &middot; Not financial advice</p>
+
+    </aside>
+  </div><!-- /.app-layout -->
+
+  <!-- ── Lead capture modal ───────────────────────────────────── -->
+  <div id="lead-modal" class="modal-overlay hidden"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+
+      <!-- Form state -->
+      <div id="modal-form-wrap">
+        <h2 class="modal-title" id="modal-title">Request detailed project analysis</h2>
+        <p class="modal-sub">We&rsquo;ll review your site and get back to you within one business day.</p>
+        <p id="modal-location-info" class="modal-location-info hidden"></p>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="lead-name">Name</label>
+            <input type="text" id="lead-name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="lead-email">Email</label>
+            <input type="email" id="lead-email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="lead-msg">Notes <span class="hint">optional</span></label>
+            <textarea id="lead-msg" rows="3"
+              placeholder="Any specific questions about the site&hellip;"></textarea>
+          </div>
+          <p id="modal-form-error" class="modal-form-error hidden"></p>
+          <button type="submit" class="btn-primary">Send request</button>
+        </form>
+      </div>
+
+      <!-- Success state (shown after submit) -->
+      <div id="modal-success" class="modal-success hidden">
+        <div class="modal-success-icon">&#10003;</div>
+        <h3 class="modal-success-heading">Request sent!</h3>
+        <p class="modal-success-sub">Thank you &mdash; we&rsquo;ll review your site and get back to you.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <script src="js/land.js"></script>
+</body>
+</html>
